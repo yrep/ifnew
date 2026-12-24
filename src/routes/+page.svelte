@@ -4,6 +4,9 @@
 
   let { data } = $props();
 
+  const siteUrl = 'https://interfeed.ru';
+
+
   const page = $derived(data.pageData?.page || {});
   const raw = $derived(page.raw || {});
 
@@ -17,7 +20,7 @@
   const keywords = $derived(raw.meta_keywords || '');
 
   const ogTitle = $derived(raw.meta_title || 'ООО Интерфид — корма и кормовые добавки');
-  const ogImage = $derived(page.image || 'https://interfeed.ru');
+  const ogImage = `${siteUrl}/png/interfeed_logo_og.png`;
   const ogUrl = 'https://interfeed.ru/';
 </script>
 
@@ -37,6 +40,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content={ogUrl} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Логотип Интерфид" />
   <meta property="og:site_name" content="Интерфид" />
 </svelte:head>
